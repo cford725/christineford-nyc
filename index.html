@@ -24,8 +24,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset
 
 /* HERO: spot art on the right, photo + name on the left. Kept short so books and projects show early. */
 .hero{position:relative;background:#fff;border-bottom:1px solid var(--rule);overflow:hidden}
-.art{position:absolute;right:0;top:0;height:100%;width:auto;max-width:62%;object-fit:cover;object-position:left center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
-.hero .wrap{position:relative;display:flex;align-items:center;gap:22px;min-height:clamp(200px,20vw,250px);padding-block:22px}
+.art{position:absolute;right:0;top:0;height:100%;width:auto;max-width:70%;opacity:.55;object-fit:cover;object-position:left center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.hero .wrap{position:relative;display:flex;align-items:center;gap:22px;padding-block:52px 26px}
 .me{flex:none;width:clamp(96px,11vw,132px);aspect-ratio:1;height:auto;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 8px 24px rgba(90,60,180,.25)}
 .hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:800;color:#2b1f55}
 .hero p{margin:6px 0 0;color:var(--muted);font-size:16px;max-width:430px}
@@ -34,6 +34,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset
 .pill.solid{background:var(--purple);color:#fff}
 .pill.li{background:#0a66c2;border-color:#0a66c2;color:#fff}
 .pill svg{width:16px;height:16px;fill:currentColor}
+.hgrid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(20px,3vw,44px);align-items:center}
+.who{display:flex;align-items:center;gap:22px}
+.feature{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -12px rgba(70,40,150,.35);border:1px solid var(--rule)}
+.fv{position:relative;aspect-ratio:16/9;background:#0f4f4c}
+.fv video{width:100%;height:100%;display:block;object-fit:cover}
+.new{position:absolute;left:12px;top:12px;background:#f26b4f;color:#fff;font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.fb{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px}
+.fb b{display:block;font:800 19px/1.15 Archivo,sans-serif;color:#2b1f55}
+.fb small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.pill.enroll{flex:none;background:#f26b4f;border-color:#f26b4f;color:#fff;min-height:44px;font-size:15px}
+.pill.enroll:hover{filter:brightness(1.06)}
 nav.jump{position:absolute;top:12px;right:max(4vw,16px);display:flex;gap:4px;z-index:1}
 nav.jump a{font-size:13px;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.85);color:#3b2d70}
 
@@ -44,7 +55,7 @@ h2{font-size:24px;font-weight:800;color:#2b1f55}
 .sh a:hover{text-decoration:underline}
 
 /* BOOKS: one row of covers */
-.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(92px,118px);justify-content:start;gap:16px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.shelf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(84px,104px);justify-content:start;gap:16px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
 .book{scroll-snap-align:start;text-decoration:none;display:flex;flex-direction:column;gap:6px}
 .book img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:3px 8px 8px 3px;box-shadow:inset 6px 0 0 rgba(0,0,0,.15),0 10px 20px rgba(70,40,150,.2);transition:transform .2s}
 .book:hover img{transform:translateY(-4px)}
@@ -95,7 +106,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 footer a{color:#fff}
 @media(max-width:760px){
  .art{max-width:100%;width:100%;height:100%;opacity:.28;-webkit-mask-image:none;mask-image:none}
- .hero .wrap{flex-direction:column;align-items:flex-start;padding-top:56px;min-height:0}
+ .hgrid{grid-template-columns:minmax(0,1fr)!important}
+ .who{flex-direction:column;align-items:flex-start}
+ .hero .wrap{padding-top:56px;min-height:0}
+ .fb{flex-direction:column;align-items:flex-start}
  .resume{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -106,16 +120,24 @@ footer a{color:#fff}
 <header class="hero">
 <img class="art" src="img/hero.jpg" alt="" aria-hidden="true">
 <nav class="jump" aria-label="Sections"><a href="#books">Books</a><a href="#projects">Projects</a><a href="#resume">Resume</a></nav>
-<div class="wrap">
+<div class="wrap hgrid">
+<div class="who">
 <img class="me" src="img/christine.jpg" alt="Christine Ford" width="132" height="132">
 <div>
 <h1>Christine Ford</h1>
 <p>Product leader, author and creator in New York City. I lead AI transformation in product management, and I make books, meditations, podcasts and apps.</p>
 <div class="cta">
 <a class="pill li" href="https://www.linkedin.com/in/cfordproduct/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4z"/></svg>LinkedIn</a>
-<a class="pill" href="https://www.linkedin.com/groups/3713097/" target="_blank" rel="noopener">Digital Product Managers group</a>
 </div>
 </div>
+</div>
+<aside class="feature" aria-label="New course">
+<div class="fv"><video src="video/course-promo.mp4" poster="img/course-promo-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Promo video for the course From Idea to Impact"></video><span class="new">Just released</span></div>
+<div class="fb">
+<div><b>From Idea to Impact</b><small>My new self-paced product management course · 11 short modules · hands-on workbook</small></div>
+<a class="pill enroll" href="https://payhip.com/b/RSCEq" target="_blank" rel="noopener">Enroll now</a>
+</div>
+</aside>
 </div>
 </header>
 
@@ -136,7 +158,7 @@ footer a{color:#fff}
 <h2>Resume</h2>
 <p>Product executive with 20+ years leading product strategy, portfolio prioritization and operations across ad tech, data, media, e-commerce and startups. Now leading the AI transformation of product management.</p>
 <div class="tags"><span>AI transformation</span><span>AI agents</span><span>Portfolio strategy</span><span>Product operations</span><span>Programmatic &amp; data</span><span>Privacy (GDPR)</span><span>UX research</span><span>Teaching &amp; mentoring</span></div>
-<p style="margin-top:16px">Full resume and references on request. <a href="https://www.linkedin.com/in/cfordproduct/" target="_blank" rel="noopener">See my LinkedIn</a>.</p>
+<p style="margin-top:16px">Full resume and references on request. <a href="https://www.linkedin.com/in/cfordproduct/" target="_blank" rel="noopener">See my LinkedIn</a>, or join my <a href="https://www.linkedin.com/groups/3713097/" target="_blank" rel="noopener">Digital Product Managers group</a>.</p>
 </aside>
 <div id="jobs"></div>
 </div></section>
@@ -167,9 +189,9 @@ const P=[
  yt:{ch:"UC0m3w-hn8ay36Sjw1jtPXeA",title:"I Built a Working Prototype on a Sunday",link:"https://www.youtube.com/watch?v=kjkmm__55XI"},
  feed:{url:"https://runtimeregret.substack.com/feed",title:"Happy Thanksgiving from Runtime Regret",link:"https://runtimeregret.substack.com/"},
  links:[["Substack","https://runtimeregret.substack.com/"],["Spotify","https://open.spotify.com/show/1z1Xxf6zH8cjFpylK5E45E"],["YouTube","https://www.youtube.com/@RuntimeRegret"]]},
-{id:"ug",dot:"#6d5dfc",t:"UpGrowth Product",k:"Product management courses and community",
+{id:"ug",dot:"#6d5dfc",t:"UpGrowth Product",k:"Product management courses, and the Digital Product Managers community on LinkedIn",
  media:{img:"img/course.jpg",tag:"Check it out",link:"https://payhip.com/b/RSCEq"},
- links:[["Take the course","https://payhip.com/b/RSCEq"],["LinkedIn group","https://www.linkedin.com/groups/3713097/"]]},
+ links:[["Take the course","https://payhip.com/b/RSCEq"],["Join the community","https://www.linkedin.com/groups/3713097/"]]},
 {id:"im",dot:"#0ea5e9",t:"iModel",k:"Free app: see clothes on real bodies before you buy",
  media:{img:"img/imodel.jpg",tag:"Check it out",link:"https://imodel.app"},
  links:[["imodel.app","https://imodel.app"],["Get the app","https://imodel.app"]]},
