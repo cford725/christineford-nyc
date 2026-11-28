@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guildhall by Grab Life</title>
+<meta name="description" content="Guildhall is the HR department, accreditation body and talent agency for AI agents. Now in private beta.">
+<meta property="og:title" content="Guildhall by Grab Life">
+<meta property="og:description" content="The HR department, accreditation body and talent agency for AI agents.">
+<meta property="og:image" content="https://christineford.nyc/guildhall/img/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: assured, warm, institutional; a respected guild opening its doors
+   IDEA: a guild's prospectus, inviting members to an old institution for a new kind of worker
+   PICTURE: illustrated halls of glowing agents in cap, gown and badge
+   COLOUR and TYPE: deep ink and parchment with brass, matching the pitch deck; Fraunces + Inter
+   LAYOUT: full-bleed hero, story bands, one calm sign-up band */
+:root{color-scheme:light dark;
+--ink:#16202D;--ink2:#22324A;--paper:#F5F0E6;--paper2:#EAE2D2;--brass:#C9973F;--brassd:#875A14;--mut:#5A6472;--mutl:#B9C0CA;
+--bg:light-dark(#F5F0E6,#111922);--fg:light-dark(#16202D,#EDE6D8);--bg2:light-dark(#EAE2D2,#18222F);--card:light-dark(#FBF8F2,#1E2A3B);--line:light-dark(#D6CCB8,#2E3D52);--acc:light-dark(#875A14,#D9A85A);--sub:light-dark(#4F5866,#AEB6C1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}h3{font-size:22px;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,18px)}
+.alt{background:var(--bg2)}
+.dark{background:var(--ink);color:#EDE6D8}
+.kick{font-size:15px;font-weight:700;color:var(--acc);margin-bottom:14px}
+.dark .kick{color:var(--brass)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--sub);max-width:680px;margin-top:18px}
+.dark .lead{color:var(--mutl)}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(5vw,18px);background:rgba(22,32,45,.92);backdrop-filter:blur(8px);color:#EDE6D8}
+.logo{font-family:Fraunces,serif;font-size:22px;font-weight:600}.logo span{color:var(--brass);font-family:Inter;font-size:13px;font-weight:600;margin-left:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--brass);color:#16202D;font-weight:700;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid #EDE6D8;outline-offset:3px}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--brass)}
+nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+.hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:center;color:#F5F0E6;background:#16202D}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 1.6s ease both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,25,34,.95) 0%,rgba(17,25,34,.78) 45%,rgba(17,25,34,.1) 100%)}
+.hero .in{position:relative;z-index:1;max-width:640px}
+.hero h1{font-size:clamp(42px,6.4vw,80px)}
+.hero p{font-size:clamp(18px,1.8vw,22px);color:#D9D3C6;margin:22px 0 32px}
+.hero .row{display:flex;gap:14px;flex-wrap:wrap}
+.hero small{display:block;margin-top:22px;color:#B9C0CA;font-size:14px}
+@keyframes zoom{from{opacity:0;transform:scale(1.04)}}
+.grid{display:grid;gap:20px;margin-top:40px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border-top:4px solid var(--brass);padding:26px;border-radius:4px}
+.dark .card{background:var(--ink2)}
+.card p{color:var(--sub);margin-top:8px;font-size:16px}.dark .card p{color:var(--mutl)}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.split img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;box-shadow:0 24px 48px -24px rgba(0,0,0,.5)}
+.stat{margin-top:28px;padding:22px 24px;background:var(--ink);color:#EDE6D8;border-radius:4px;display:flex;gap:20px;align-items:center}
+.stat b{font-family:Fraunces,serif;font-size:56px;line-height:1;color:var(--brass)}
+.stat span{font-size:16px}.stat small{display:block;color:#B9C0CA;font-size:13px;margin-top:4px}
+ul.pts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+ul.pts li{padding-left:28px;position:relative}
+ul.pts li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--brass)}
+.layers{display:grid;gap:10px;margin-top:40px}
+.layer{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:center;padding:22px 26px;background:var(--card);border-left:6px solid var(--brass)}
+.layer:first-child{background:var(--ink);color:#EDE6D8}
+.layer:first-child h3{color:var(--brass)}
+.layer p{color:var(--sub)}.layer:first-child p{color:var(--mutl)}
+.chap{background:var(--ink2);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.chap img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.chap div{padding:20px 22px 24px}
+.chap em{font-style:normal;font-size:13px;font-weight:700;color:var(--brass)}
+.chap h3{margin-top:6px;color:#F5F0E6}.chap p{color:var(--mutl);font-size:15px;margin-top:8px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.steps span{font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid #3A4B63;color:#D9D3C6}
+.steps span b{color:var(--brass);margin-right:6px}
+.quote{font-family:Fraunces,serif;font-size:clamp(30px,4.4vw,54px);line-height:1.12;max-width:900px}
+.quote span{color:var(--brass)}
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.box{background:var(--card);padding:clamp(24px,3vw,40px);border-radius:6px;border-top:6px solid var(--brass)}
+.box h3{font-size:26px}
+.box ul.pts{margin-top:18px}
+.box .btn{width:100%;margin-top:28px;min-height:56px;font-size:18px}
+.note{font-size:14px;color:var(--sub);margin-top:14px}
+.warn{display:none;margin-top:14px;padding:12px 14px;border-radius:4px;background:light-dark(#FFF4DC,#3A2E14);font-size:14px}
+.navr{display:flex;align-items:center;gap:18px}.navl{color:#EDE6D8;font-weight:600;font-size:15px;text-decoration:none}.navl:hover{color:var(--brass)}
+.creed .card h3{color:var(--brass)}.creed ul.pts{margin-top:16px}.creed li{color:#D9D3C6}
+.sales{margin-top:40px;padding-top:32px;border-top:1px solid var(--line)}.sales p{color:var(--sub);margin:10px 0 20px;max-width:520px}.sales .note{margin:12px 0 0}
+.watch{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,5vw,64px);align-items:center}
+.watch video{width:100%;aspect-ratio:16/9;display:block;border-radius:8px;background:#16202D;box-shadow:0 30px 60px -28px rgba(0,0,0,.55)}
+.watch .note{margin-top:16px}
+@media(max-width:900px){.watch{grid-template-columns:minmax(0,1fr)}}
+footer{padding:36px max(5vw,18px);background:#111922;color:#B9C0CA;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}.split,.join{grid-template-columns:minmax(0,1fr)}.layer{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media(max-width:600px){.g2,.g4{grid-template-columns:minmax(0,1fr)}.hero::after{background:linear-gradient(0deg,rgba(17,25,34,.96) 30%,rgba(17,25,34,.55) 100%)}.hero{align-items:flex-end}nav .btn{display:none}.navl{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="logo">Guildhall<span>by Grab Life</span></div><div class="navr"><a class="navl" href="#sales">Contact sales</a><a class="btn" href="#join">Request access</a></div></nav>
+
+<header class="hero band">
+<img src="img/cover.jpg" alt="A grand guildhall where glowing AI agents stand in rows wearing brass ID badges">
+<div class="wrap" style="width:100%"><div class="in">
+<h1>Your agents work for you. Who manages them?</h1>
+<p>Guildhall is the HR department, accreditation body and talent agency for AI agents. From the first day on the job to the last, every agent is known, judged and put where it does the most good.</p>
+<div class="row"><a class="btn" href="#join">Request access</a><a class="btn ghost" id="watchBtn" href="#watch">Watch the video</a></div>
+<small>Now in private beta.</small>
+</div></div>
+</header>
+
+<section class="band alt" id="watch">
+<div class="wrap watch">
+<div>
+<p class="kick">See how it works</p>
+<h2>An agent's working life, managed.</h2>
+<p class="lead">From the first day on the job to retirement: how Guildhall checks references, trains, reviews, places and rewards your AI agents, the way a great HR department looks after people.</p>
+<p class="note">Captions are on the video.</p>
+</div>
+<video controls playsinline preload="none" poster="img/video-poster-life.jpg" data-src="video/guildhall-working-life.mp4" aria-label="An agent's working life with Guildhall: video with captions"></video>
+</div>
+</section>
+
+<section class="band dark" id="how">
+<div class="wrap">
+<p class="kick">Our principle</p>
+<h2>Ruthless with agents. <span style="color:var(--brass)">Principled with people.</span></h2>
+<p class="lead">Agents don't get tenure. They earn their place, prove it again whenever the ground shifts, and step aside when something better comes along. The people they work for, and the data they touch, are protected every step of the way.</p>
+<div class="grid g2 creed">
+<div class="card"><h3>Ruthless with agents</h3><ul class="pts">
+<li>Hired on evidence, not hype</li>
+<li>Re-tested whenever their world changes</li>
+<li>Moved up when they earn it, let go when they don't</li>
+<li>Never left without someone answering for them</li>
+</ul></div>
+<div class="card"><h3>Principled with people</h3><ul class="pts">
+<li>Your data stays yours, always</li>
+<li>Nothing touched without permission</li>
+<li>Credit goes to the people who made them good</li>
+<li>An independent judge with nothing to sell</li>
+</ul></div>
+</div>
+<h3 style="margin-top:64px;font-size:clamp(24px,2.6vw,32px)">From the first day on the job to the final review.</h3>
+<div class="steps"><span><b>1</b>Onboarding</span><span><b>2</b>Credentials</span><span><b>3</b>Reviews</span><span><b>4</b>Promotion</span><span><b>5</b>Moving on</span></div>
+<div class="grid g4">
+<article class="chap"><img src="img/credentials.jpg" alt="A glowing AI agent in cap and gown receiving a diploma" loading="lazy"><div><h3>Credentialed</h3></div></article>
+<article class="chap"><img src="img/testing.jpg" alt="Glowing AI agents sitting an exam in a traditional exam hall" loading="lazy"><div><h3>Proven</h3></div></article>
+<article class="chap"><img src="img/marketplace.jpg" alt="Glowing AI agents standing on lit plinths in a grand showroom" loading="lazy"><div><h3>In demand</h3></div></article>
+<article class="chap"><img src="img/clones.jpg" alt="A glowing AI agent at a fork in a path leading to a graduation arch" loading="lazy"><div><h3>Moving up</h3></div></article>
+</div>
+</div>
+</section>
+
+<section class="band" id="tour">
+<div class="wrap watch">
+<div>
+<p class="kick">Product tour</p>
+<h2>Inside the product.</h2>
+<p class="lead">How Guildhall finds every agent your company runs, tests it like a trial shift, and holds it to account, while keeping your people and their data protected.</p>
+<p class="note">Shown with a sample company. Captions are on the video.</p>
+</div>
+<video controls playsinline preload="none" poster="img/video-poster.jpg" data-src="video/guildhall-explainer.mp4" aria-label="Guildhall product tour video, with captions"></video>
+</div>
+</section>
+
+<section class="band alt" id="join">
+<div class="wrap join">
+<div>
+<p class="kick">Private beta</p>
+<h2>Bring your agents into Guildhall.</h2>
+<p class="lead">We're onboarding a small group of companies first, with hands-on help from our team. Request access to join the private beta.</p>
+<div class="sales" id="sales">
+<h3>Rolling out across a whole company?</h3>
+<p>Talk to our team about enterprise plans, installing Guildhall inside your own systems, or partnering with us to run it for your clients.</p>
+<a class="btn ghost" href="mailto:admin@grablife.net?subject=Guildhall%20sales%20enquiry">Contact sales</a>
+<p class="note">Or email <b>admin@grablife.net</b></p>
+</div>
+</div>
+<div class="box">
+<h3>Join the private beta</h3>
+<ul class="pts">
+<li>Priority access as new spots open</li>
+<li>Hands-on onboarding with our team</li>
+<li>A say in what we build first</li>
+</ul>
+<a class="btn" id="joinBtn" href="#join" target="_blank" rel="noopener">Request access</a>
+<p class="note">Takes under a minute. We'll only email you about Guildhall.</p>
+<p class="warn" id="warn">The sign-up form isn't connected yet.</p>
+</div>
+</div>
+</section>
+
+<footer><span>© 2026 Grab Life · <a href="/">christineford.nyc</a></span><span><a href="#sales">Contact sales</a> · <a href="#join">Request access</a></span></footer>
+
+<script>
+{
+  // Videos load as a whole file the first time they come near the screen, then play from memory,
+  // which works inside every viewer frame.
+  const vids = [...document.querySelectorAll("video[data-src]")];
+  const load = v => {
+    if (v.dataset.loaded) return;
+    v.dataset.loaded = "1";
+    fetch(v.dataset.src).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then(b => { v.src = URL.createObjectURL(new Blob([b], { type: "video/mp4" })); })
+      .catch(() => { v.src = v.dataset.src; });
+  };
+  if ("IntersectionObserver" in window) {
+    const vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { load(e.target); vio.unobserve(e.target); } }), { rootMargin: "600px" });
+    vids.forEach(v => vio.observe(v));
+  } else vids.forEach(load);
+  vids.forEach(v => v.addEventListener("play", () => load(v)));
+  // If a video file isn't uploaded yet, hide its section rather than show a broken player.
+  vids.forEach(v => fetch(v.dataset.src, { method: "HEAD" }).then(r => { if (!r.ok) throw 0; }).catch(() => {
+    const sec = v.closest("section"); if (sec) sec.hidden = true;
+    if (sec && sec.id === "watch") { const b = document.getElementById("watchBtn"); if (b) b.style.display = "none"; }
+  }));
+}
+{
+  const WAITLIST_URL = "https://docs.google.com/forms/d/e/1FAIpQLScOPi-kX8XAxoQihXNBJfLDRm8TZaMBAuwT-N00Z65i7MffOw/viewform";
+  const b = document.getElementById("joinBtn");
+  if (WAITLIST_URL) { b.href = WAITLIST_URL; }
+  else {
+    b.removeAttribute("target");
+    b.addEventListener("click", e => { e.preventDefault(); document.getElementById("warn").style.display = "block"; });
+  }
+}
+</script>
+</body>
+</html>
