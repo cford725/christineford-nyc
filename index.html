@@ -27,7 +27,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset
 .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(122,90,224,.13) 1px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 85%);mask-image:linear-gradient(90deg,transparent 35%,#000 85%);pointer-events:none}
 .hero .wrap{z-index:1}
 .hero .wrap{position:relative;display:flex;align-items:center;gap:22px;padding-block:52px 26px}
-.me{flex:none;width:clamp(150px,19vw,220px);aspect-ratio:1;height:auto;border-radius:22px;object-fit:cover;object-position:50% 30%;border:5px solid #fff;box-shadow:0 10px 28px rgba(90,60,180,.25)}
+.me{flex:none;width:clamp(180px,21vw,250px);aspect-ratio:4/5;height:auto;border-radius:20px;object-fit:cover;object-position:50% 20%;border:5px solid #fff;box-shadow:0 12px 30px rgba(90,60,180,.25)}
 .hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:800;color:#2b1f55}
 .hero p{margin:6px 0 0;color:var(--muted);font-size:16px;max-width:430px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -107,7 +107,9 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 footer a{color:#fff}
 @media(max-width:760px){
   .hgrid{grid-template-columns:minmax(0,1fr)!important}
- .who{flex-direction:column;align-items:flex-start}
+ .who{flex-direction:row;align-items:center;gap:16px}
+ .me{width:132px}
+ .hero h1{font-size:30px}
  .hero .wrap{padding-top:56px;min-height:0}
  .fb{flex-direction:column;align-items:flex-start}
  .resume{grid-template-columns:minmax(0,1fr)}
@@ -121,7 +123,7 @@ footer a{color:#fff}
 <nav class="jump" aria-label="Sections"><a href="#books">Books</a><a href="#projects">Projects</a><a href="#resume">Resume</a></nav>
 <div class="wrap hgrid">
 <div class="who">
-<img class="me" src="img/christine.jpg" alt="Christine Ford" width="220" height="220">
+<img class="me" src="img/christine-glasses.jpg" alt="Christine Ford" width="250" height="312">
 <div>
 <h1>Christine Ford</h1>
 <p>Product leader, author and creator in New York City. I lead AI transformation in product management, and I make books, meditations, podcasts and apps.</p>
@@ -153,7 +155,7 @@ footer a{color:#fff}
 
 <section id="resume"><div class="wrap resume">
 <aside>
-<img class="portrait" src="img/christine-glasses.jpg" alt="Christine Ford" width="560" height="700" loading="lazy">
+<img class="portrait" src="img/christine.jpg" alt="Christine Ford" width="480" height="480" loading="lazy">
 <h2>Resume</h2>
 <p>Product executive with 20+ years leading product strategy, portfolio prioritization and operations across ad tech, data, media, e-commerce and startups. Now leading the AI transformation of product management.</p>
 <div class="tags"><span>AI transformation</span><span>AI agents</span><span>Portfolio strategy</span><span>Product operations</span><span>Programmatic &amp; data</span><span>Privacy (GDPR)</span><span>UX research</span><span>Teaching &amp; mentoring</span></div>
